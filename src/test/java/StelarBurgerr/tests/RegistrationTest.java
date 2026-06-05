@@ -1,7 +1,6 @@
 package StelarBurgerr.tests;
 
 import io.qameta.allure.Description;
-import io.qameta.allure.Step;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import StelarBurgerr.pageobject.LoginPage;
@@ -15,7 +14,7 @@ public class RegistrationTest extends BaseTest {
 
     @Test
     @DisplayName("Успешная регистрация нового пользователя")
-    @Step("Проверка успешной регистрации пользователя с валидными данными")
+    @Description("Проверка успешной регистрации пользователя с валидными данными")
     public void successfulRegistrationTest() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = mainPage.clickLoginAccountButton();
@@ -31,10 +30,9 @@ public class RegistrationTest extends BaseTest {
                 loginPage.isLoginPageLoaded());
     }
 
-
     @Test
     @DisplayName("Ошибка при вводе короткого пароля")
-    @Step("Проверка ошибки валидации при вводе пароля менее 6 символов")
+    @Description("Проверка ошибки валидации при вводе пароля менее 6 символов")
     public void registrationWithShortPasswordTest() {
         MainPage mainPage = new MainPage(driver);
         LoginPage loginPage = mainPage.clickLoginAccountButton();
@@ -42,7 +40,7 @@ public class RegistrationTest extends BaseTest {
 
         String testEmail = generateUniqueEmail();
 
-        registerPage.register(USER_NAME, testEmail, INVALID_PASSWORD);
+        registerPage.register(USER_NAME, testEmail, INVALID_PASSWORD); // INVALID_PASSWORD = "12345"
 
         usersToCleanup.add(testEmail);
 
